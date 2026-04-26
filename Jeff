@@ -1,0 +1,119 @@
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local PlayerGui = player:WaitForChild("PlayerGui")
+
+local old = PlayerGui:FindFirstChild("GenesisHubBIG CHAT GPT V2")
+if old then
+    old:Destroy()
+end
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "Jeff Hub"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = PlayerGui
+
+local Frame = Instance.new("Frame")
+Frame.Size = UDim2.new(0, 320, 0, 300)
+Frame.Position = UDim2.new(0.5, -160, 0.5, -150)
+Frame.BackgroundColor3 = Color3.fromRGB(10,10,10)
+Frame.BorderSizePixel = 0
+Frame.Parent = ScreenGui
+
+Instance.new("UICorner", Frame).CornerRadius = UDim.new(0,12)
+
+local stroke = Instance.new("UIStroke", Frame)
+stroke.Color = Color3.fromRGB(255,100,0)
+stroke.Thickness = 2
+
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1,0,0,50)
+Title.Position = UDim2.new(0,0,0,10)
+Title.Text = "GENESIS HUB TRASH HAHAHAHAH V2"
+Title.TextColor3 = Color3.fromRGB(255,120,0)
+Title.Font = Enum.Font.GothamBlack
+Title.TextSize = 26
+Title.BackgroundTransparency = 1
+Title.Parent = Frame
+
+local Subtitle = Instance.new("TextLabel")
+Subtitle.Size = UDim2.new(1,0,0,30)
+Subtitle.Position = UDim2.new(0,0,0,55)
+Subtitle.Text = "Muscle Legends Public"
+Subtitle.TextColor3 = Color3.fromRGB(180,180,180)
+Subtitle.Font = Enum.Font.GothamSemibold
+Subtitle.TextSize = 16
+Subtitle.BackgroundTransparency = 1
+Subtitle.Parent = Frame
+
+local Box = Instance.new("TextBox")
+Box.Size = UDim2.new(0.85,0,0,40)
+Box.Position = UDim2.new(0.075,0,0.25,0)
+Box.PlaceholderText = "Paste your key here..."
+Box.Text = ""
+Box.TextColor3 = Color3.fromRGB(255,255,255)
+Box.BackgroundColor3 = Color3.fromRGB(25,25,25)
+Box.Parent = Frame
+
+Instance.new("UICorner", Box).CornerRadius = UDim.new(0,8)
+
+local Info = Instance.new("TextLabel")
+Info.Size = UDim2.new(1,0,0,20)
+Info.Position = UDim2.new(0,0,0.42,0)
+Info.Text = "Press VERIFY to check key"
+Info.TextColor3 = Color3.fromRGB(150,150,150)
+Info.Font = Enum.Font.Gotham
+Info.TextSize = 11
+Info.BackgroundTransparency = 1
+Info.Parent = Frame
+
+local Verify = Instance.new("TextButton")
+Verify.Size = UDim2.new(0.35,0,0,40)
+Verify.Position = UDim2.new(0.1,0,0.55,0)
+Verify.Text = "VERIFY"
+Verify.BackgroundColor3 = Color3.fromRGB(255,100,0)
+Verify.TextColor3 = Color3.fromRGB(255,255,255)
+Verify.Parent = Frame
+
+Instance.new("UICorner", Verify).CornerRadius = UDim.new(0,8)
+
+local GetKey = Instance.new("TextButton")
+GetKey.Size = UDim2.new(0.35,0,0,40)
+GetKey.Position = UDim2.new(0.55,0,0.55,0)
+GetKey.Text = "GET KEY"
+GetKey.BackgroundColor3 = Color3.fromRGB(255,100,0)
+GetKey.TextColor3 = Color3.fromRGB(255,255,255)
+GetKey.Parent = Frame
+
+Instance.new("UICorner", GetKey).CornerRadius = UDim.new(0,8)
+
+Verify.MouseButton1Click:Connect(function()
+    if Box.Text == "" then
+        Info.Text = "Please enter a key"
+        Info.TextColor3 = Color3.fromRGB(255,100,100)
+    else
+        -- Aquí puedes validar key real
+        Info.Text = "Key accepted (demo)"
+        Info.TextColor3 = Color3.fromRGB(100,255,100)
+    end
+end)
+
+
+GetKey.MouseButton1Click:Connect(function()
+    if setclipboard then
+        setclipboard("https://genesishubtrash-v2.onrender.com")
+    end
+    Info.Text = "Link copied!"
+    Info.TextColor3 = Color3.fromRGB(100,255,100)
+end)
+
+local Close = Instance.new("TextButton")
+Close.Size = UDim2.new(0,30,0,30)
+Close.Position = UDim2.new(1,-35,0,5)
+Close.Text = "X"
+Close.TextColor3 = Color3.fromRGB(255,100,100)
+Close.BackgroundTransparency = 1
+Close.Parent = Frame
+
+Close.MouseButton1Click:Connect(function()
+    ScreenGui:Destroy()
+end)
